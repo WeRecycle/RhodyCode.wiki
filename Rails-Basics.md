@@ -30,5 +30,6 @@ end
 ```
 
 This allows you to do many cool things like:
+
 1. `Project.all` queries database and returns all projects
 2. `Project.find(1)` queries the database and returns project with id == 1
