@@ -85,6 +85,44 @@ Rails views are fairly basic. They are basic html with ruby syntax mixed in. The
   <%= ruby_statement %> <!-- if it begins with <%= then it returns a value -->
 </div>
 ```
+example projects index view:
+
+```erb
+<p id="notice"><%= notice %></p>
+
+<h1>Projects</h1>
+
+<table>
+  <thead>
+    <tr>
+      <th>Title</th>
+      <th>Description</th>
+      <th>Points</th>
+      <th colspan="3"></th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% @projects.each do |project| %>
+      <tr>
+        <td><%= project.title %></td>
+        <td><%= project.description %></td>
+        <td><%= project.points %></td>
+        <td><%= link_to 'Show', project %></td>
+        <td><%= link_to 'Edit', edit_project_path(project) %></td>
+        <td><%= link_to 'Destroy', project, method: :delete, data: { confirm: 'Are you sure?' } %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<br>
+
+<%= link_to 'New Project', new_project_path %>
+
+```
+
+Each view corresponds to an action (see below) and is passed data using the controller.
 
 ## The Controller
 The Controller is what connects the Model to the View. It uses the model to either create, read, update, or destroy an object from the database. It then sends data to the view which is rendered and sent to the client.
@@ -158,3 +196,23 @@ class ProjectsController < ApplicationController
   end
 end
 ```
+
+Each of these actions has a corresponding view. These views would go in a `projects` directory within the views directory.
+
+The `@` symbol in rails is used to define instance variables. In the case of controllers and views any instance variable that is defined within an action is passed to the corresponding view.
+
+This means for the `show` action the project can be accessed within the view using `@projects` like this:
+
+```erb
+<h1><%= @project.title %></h1>
+```
+
+This would render a header tag containing the title of the project.
+
+## So the basic flow
+
+1. User navigates to `/projects` (GET request)
+2. Router checks routes and sees that a GET request to `/projects` means it should call the index action in the ProjectController.
+3. The show method within the ProjectController gets all Projects and saves it in the `@projects` instance variable
+4. Rails now knows to render the `view/projects/show.index.erb` view, with @project accessible from within.
+5. This html is then sent to the user.
